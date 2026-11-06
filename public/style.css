@@ -10,7 +10,7 @@
   --bg-card:#101831;
   --ink:#eef2fa;
   --ink-dim:#a8b2c8;
-  --ink-faint:#6b7691;
+  --ink-faint:#8591ab;
   --accent:#7da2d9;
   --accent-soft:#a9c5ee;
   --line:rgba(125,162,217,.12);
@@ -38,7 +38,7 @@ body{
 }
 ::selection{background:var(--accent);color:#0a0e1a}
 a{color:inherit}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 
 h1,h2,h3,h4{font-family:var(--font-head);font-weight:var(--hw-head);line-height:1.07;letter-spacing:-.01em}
 .it{font-style:italic;color:var(--accent-soft);font-weight:300}

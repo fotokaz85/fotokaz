@@ -1,13 +1,13 @@
 index.html:
   title_pl: "Marcin Kaźmieruk — fotograf kulinarny, eventowy i komercyjny · Jelenia Góra"
-  desc_pl: "Fotograf kulinarny, biznesowy, eventowy, teatralny i ślubny. #1 na świecie Foodelia 2025, nagrody IPA 2026. Zdjęcia bez Photoshopa i AI. Jelenia Góra i cała Polska."
+  desc_pl: "Fotograf kulinarny, biznesowy, eventowy, teatralny i ślubny. #1 na świecie Foodelia 2025 i 2026, juror Foodelia, 4 nagrody IPA 2026. Bez Photoshopa i AI. Jelenia Góra, cała Polska."
   title_en: "Marcin Kaźmieruk — Food, Event & Commercial Photographer · Poland"
-  desc_en: "Food, business, event, theatre and wedding photographer. #1 in the world at Foodelia 2025, IPA 2026 awards. Photography without Photoshop or AI. Poland, working worldwide."
+  desc_en: "Food, business, event, theatre and wedding photographer. #1 in the world at Foodelia 2025 and 2026, Foodelia juror, 4 IPA 2026 awards. No Photoshop or AI. Poland, worldwide."
 kulinarna.html:
   title_pl: "Fotograf kulinarny Jelenia Góra | Marcin Kaźmieruk"
-  desc_pl: "Profesjonalna fotografia kulinarna. #1 na świecie Foodelia 2025. Zdjęcia potraw, restauracji i menu, które sprzedają. Jelenia Góra, Wrocław, cała Polska."
+  desc_pl: "Profesjonalna fotografia kulinarna. #1 na świecie Foodelia 2025 i 2026. Zdjęcia potraw, restauracji i menu, które sprzedają. Jelenia Góra, Wrocław, cała Polska."
   title_en: "Food Photographer Jelenia Góra, Poland | Marcin Kaźmieruk"
-  desc_en: "Professional food photography. #1 in the world at Foodelia 2025. Photos of dishes, restaurants and menus that sell. Based in Poland, working across Europe."
+  desc_en: "Professional food photography. #1 in the world at Foodelia 2025 and 2026. Photos of dishes, restaurants and menus that sell. Based in Poland, working across Europe."
 biznes.html:
   title_pl: "Fotograf biznesowy Jelenia Góra | Marcin Kaźmieruk"
   desc_pl: "Fotografia biznesowa, portrety wizerunkowe, wnętrza i realizacje dla marek. Buduj zaufanie od pierwszego spojrzenia. Jelenia Góra i cała Polska."
@@ -35,9 +35,9 @@ sluby.html:
   desc_en: "Wedding photography among the world's best. Two Mann Studios scholarship, PSKŚ awards. Honest, emotional storytelling, no staged scenes. Poland and abroad."
 wyroznienia.html:
   title_pl: "Nagrody i wyróżnienia | Marcin Kaźmieruk Fotografia"
-  desc_pl: "Nagrody i wyróżnienia: #1 Foodelia 2025, IPA 2026, Flash Masters, stypendium Two Mann Studios, Osobowość Roku Jelenia Góra."
+  desc_pl: "Nagrody i wyróżnienia: #1 Foodelia 2025 i 2026, juror Foodelia, IPA 2026, Flash Masters, stypendium Two Mann Studios, Osobowość Roku Jelenia Góra."
   title_en: "Awards & Recognition | Marcin Kaźmieruk Photography"
-  desc_en: "Awards and recognition: #1 Foodelia 2025, IPA 2026, Flash Masters, Two Mann Studios scholarship, Personality of the Year Jelenia Góra."
+  desc_en: "Awards and recognition: #1 Foodelia 2025 and 2026, Foodelia juror, IPA 2026, Flash Masters, Two Mann Studios scholarship, Personality of the Year Jelenia Góra."
 o-mnie.html:
   title_pl: "O mnie — Marcin Kaźmieruk, fotograf z Jeleniej Góry"
   desc_pl: "Fotograf z kilkunastoletnim stażem. Kulinaria, biznes, wydarzenia, teatr i śluby. Zdjęcia bez Photoshopa i AI. Pracuję po polsku i angielsku."

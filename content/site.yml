@@ -14,8 +14,8 @@ fact1:
   pl: Jeżdżę tam, gdzie mnie potrzebujecie, Polska i świat
   en: I travel wherever you need me, Poland and the world
 fact2:
-  pl: '#1 na świecie · Foodelia 2025'
-  en: '#1 in the world · Foodelia 2025'
+  pl: '#1 na świecie · Foodelia 2025 i 2026'
+  en: '#1 in the world · Foodelia 2025 and 2026'
 fact3:
   pl: Cztery nagrody IPA 2026
   en: Four IPA 2026 awards
@@ -29,8 +29,8 @@ fact6:
   pl: Dogadamy się po polsku i angielsku
   en: We'll get along in Polish and English
 sub_kulinarna:
-  pl: 'Dania, menu i atmosfera lokalu w świetle, które sprzedaje. #1 wśród fotografów kulinarnych Foodelia 2025.'
-  en: 'Dishes, menus and the mood of the place in light that sells. Ranked #1 food photographer on Foodelia 2025.'
+  pl: 'Dania, menu i atmosfera lokalu w świetle, które sprzedaje. #1 wśród fotografów kulinarnych Foodelia w 2025 i 2026, juror Foodelia.'
+  en: 'Dishes, menus and the mood of the place in light that sells. Ranked #1 food photographer on Foodelia in 2025 and 2026, now a Foodelia juror.'
 sub_biznes:
   pl: Wnętrza restauracji, portret wizerunkowy dla marek i osobistości. Profesjonalnie i naturalnie.
   en: Restaurant interiors, brand and personal portraits for companies and public figures. Professional and natural.
@@ -80,8 +80,8 @@ award_intro:
   pl: Za każdą z tych nagród stoją lata pracy i setki kadrów. Oto te, które znaczą dla mnie najwięcej, i dlaczego.
   en: Behind each of these awards are years of work and hundreds of frames. Here are the ones that mean the most to me, and why.
 award_foodelia:
-  pl: Numer jeden na świecie w Foodelii to nie jeden szczęśliwy kadr. Foodelia liczy punkty przez cały rok, więc żeby być pierwszym, trzeba dowozić najwyższą jakość konsekwentnie, danie po daniu, przez dwanaście miesięcy. To tytuł, z którego jestem najbardziej dumny, bo stoi za nim rok pracy i wytrwałość, a nie przypadek.
-  en: Number one in the world at Foodelia is not one lucky frame. Foodelia counts points all year round, so to finish first you have to deliver top quality consistently, dish after dish, for twelve months. It is the title I am most proud of, because it stands on a full year of work and persistence, not on chance.
+  pl: Numer jeden na świecie w Foodelii to nie jeden szczęśliwy kadr. Foodelia liczy punkty przez cały rok, więc żeby być pierwszym, trzeba dowozić najwyższą jakość konsekwentnie, danie po daniu, przez dwanaście miesięcy. W 2026 roku obroniłem ten tytuł, a dziś zasiadam też w jury Foodelii i oceniam jej kolejne kolekcje. To tytuł, z którego jestem najbardziej dumny, bo stoi za nim rok pracy i wytrwałość, a nie przypadek.
+  en: Number one in the world at Foodelia is not one lucky frame. Foodelia counts points all year round, so to finish first you have to deliver top quality consistently, dish after dish, for twelve months. In 2026 I defended the title, and I now sit on the Foodelia jury, judging its collections. It is the title I am most proud of, because it stands on a full year of work and persistence, not on chance.
 award_ipa:
   pl: IPA to jeden z najbardziej prestiżowych konkursów fotograficznych na świecie, z tysiącami zgłoszeń z kilkudziesięciu krajów. W 2026 zdobyłem miejsca na podium i wyróżnienia w kilku kategoriach, a nagrody odebrałem na gali w Muzeum Benaki w Atenach. Każdy taki werdykt to potwierdzenie od międzynarodowego jury, że kadr broni się i techniką, i historią.
   en: IPA is one of the most prestigious photography competitions in the world, with thousands of entries from dozens of countries. In 2026 I took podium places and honourable mentions in several categories, and received the awards at a gala in the Benaki Museum in Athens. Every verdict like this is confirmation from an international jury that a frame holds up on both craft and story.

@@ -22,6 +22,69 @@ def img_dims(relpath):
     return dims
 
 HERE=os.path.dirname(os.path.abspath(__file__))
+THUMB_WIDTHS=(480,900)
+def make_thumb(rel,w):
+    """Lekka wersja zdjecia (webp) do hero i kafelkow. Zwraca (sciezka wzgledna, szer, wys) albo None."""
+    if Image is None: return None
+    src=os.path.join(HERE,rel)
+    try:
+        with Image.open(src) as im:
+            if im.width<=w: w=im.width
+            h=round(im.height*w/im.width)
+            name=rel.replace("images/","",1).rsplit(".",1)[0].replace("/","-")+f"-{w}.webp"
+            outdir=os.path.join(HERE,"public","images","t"); os.makedirs(outdir,exist_ok=True)
+            outp=os.path.join(outdir,name)
+            if not os.path.isfile(outp) or os.path.getmtime(outp)<os.path.getmtime(src):
+                im.convert("RGB").resize((w,h),Image.LANCZOS).save(outp,"WEBP",quality=62,method=6)
+            return "images/t/"+name,w,h
+    except Exception:
+        return None
+
+def optimize_imgs(html,lang):
+    """Dodaje width/height (brak skoku ukladu), lazy-load kafelkow i srcset dla hero/kafelkow."""
+    pref="../" if lang=="en" else ""
+    first_eager=[True]
+    def fix(m):
+        tag=m.group(0)
+        sm=re.search(r'\ssrc="([^"]+)"',tag)
+        if not sm: return tag
+        src=sm.group(1)
+        rel=src[3:] if src.startswith("../") else src
+        if not rel.startswith("images/"): return tag
+        is_card='class="cat-bg"' in tag
+        is_hero='loading="eager"' in tag
+        if (is_card or is_hero) and "srcset=" not in tag:
+            ths=[make_thumb(rel,w) for w in THUMB_WIDTHS]
+            ths=[t for t in ths if t]
+            if ths:
+                big=ths[-1]
+                srcset=", ".join(f"{pref}{t[0]} {t[1]}w" for t in ths)
+                sizes="(max-width:760px) 100vw, 45vw" if is_hero else "(max-width:760px) 100vw, 33vw"
+                tag=tag.replace(f'src="{src}"',f'src="{pref}{big[0]}" srcset="{srcset}" sizes="{sizes}" width="{big[1]}" height="{big[2]}"',1)
+        elif "width=" not in tag:
+            d=img_dims(rel)
+            if d: tag=tag.replace(f'src="{src}"',f'src="{src}" width="{d[0]}" height="{d[1]}"',1)
+        if is_card and "loading=" not in tag:
+            tag=tag.replace("<img ",'<img loading="lazy" decoding="async" ',1)
+        if is_hero and first_eager[0]:
+            first_eager[0]=False
+            tag=tag.replace("<img ",'<img fetchpriority="high" ',1)
+        return tag
+    return re.sub(r'<img\b[^>]*>',fix,html)
+
+def clean_links(html,lang):
+    """Linki wewnetrzne bez .html (zgodnie z canonical; unika dodatkowego przekierowania 301)."""
+    home="/en/" if lang=="en" else "/"
+    html=html.replace('href="en/index.html"','href="/en/"')
+    def _idx(m):
+        up=m.group(0).startswith('href="../')
+        return 'href="'+("/" if up else home)+(m.group(1) or "")+'"'
+    def _pg(m):
+        return 'href="'+m.group(1)+(m.group(2) or "")+'"'
+    html=re.sub(r'href="(?:\.\./)?index\.html(#[^"]*)?"',_idx,html)
+    html=re.sub(r'href="((?:\.\./)?(?:en/)?[a-z0-9-]+)\.html(#[^"]*)?"',_pg,html)
+    return html
+
 DOMAIN="https://fotokaz.pl"
 # Link plakietki Production Paradise — profil Marcina.
 PP_LISTING_URL="https://www.productionparadise.com/member/warsaw/marcin-kazmieruk"
@@ -62,7 +125,8 @@ _sz=SIZES.get(str(site.get("theme_text_size","standard")),SIZES["standard"])
 _hw=str(site.get("theme_heading_weight","400") or "400")
 FONTS_LINK=('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
  '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
- f'<link href="{_font["url"]}" rel="stylesheet">')
+ f'<link rel="preload" as="style" href="{_font["url"]}" onload="this.onload=null;this.rel=\'stylesheet\'">\n'
+ f'<noscript><link rel="stylesheet" href="{_font["url"]}"></noscript>')
 THEME_STYLE=('<style>:root{'
  f'--font-head:{_font["head"]};--font-body:{_font["body"]};'
  f'--accent:{_acc[0]};--accent-soft:{_acc[1]};'
@@ -160,7 +224,8 @@ def render_gallery_more_btn(cat):
             f'Zobacz jeszcze {n} zdjęć</button>')
 
 def nav_html(cur,lang):
-    logo='<a href="index.html" class="logo" aria-label="Marcin Kaźmieruk Fotografia — strona główna">foto<span>kaz</span></a>'
+    lbl="fotokaz, home page" if lang=="en" else "fotokaz, strona główna"
+    logo=f'<a href="index.html" class="logo" aria-label="{lbl}">foto<span>kaz</span></a>'
     spec_items=""
     for f,pl,en in NAV:
         if f not in SPEC_FILES: continue
@@ -201,7 +266,7 @@ CF_BEACON='<!-- Cloudflare Web Analytics --><script type=\'module\' src=\'https:
 
 def jsonld(page,lang,inner_html=""):
     b=DOMAIN
-    biz='{"@context":"https://schema.org","@type":"LocalBusiness","name":"Marcin Kaźmieruk Fotografia","image":"%s/images/sluby/12.webp","@id":"%s/#business","url":"%s/","telephone":"+48505183969","email":"info@fotokaz.pl","address":{"@type":"PostalAddress","streetAddress":"ul. Podgórze 1A/1","addressLocality":"Jelenia Góra","postalCode":"58-500","addressRegion":"Dolny Śląsk","addressCountry":"PL"},"areaServed":["PL","Europe"],"priceRange":"$$$","sameAs":["https://www.facebook.com/marcin4funphotos","https://www.instagram.com/marcin4funphotos","https://www.instagram.com/fotofoodie"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"133","bestRating":"5"},"founder":{"@type":"Person","name":"Marcin Kaźmieruk","jobTitle":"Fotograf","award":["#1 Foodelia 2025","IPA 2026","Flash Masters Top 10","Two Mann Studios Scholarship","Osobowość Roku 2025 Jelenia Góra"]},"knowsAbout":["fotografia kulinarna","fotografia komercyjna","fotografia eventowa","fotografia ślubna","fotografia teatralna"]}'%(b,b,b)
+    biz='{"@context":"https://schema.org","@type":"LocalBusiness","name":"Marcin Kaźmieruk Fotografia","image":"%s/images/sluby/12.webp","@id":"%s/#business","url":"%s/","telephone":"+48505183969","email":"info@fotokaz.pl","address":{"@type":"PostalAddress","streetAddress":"ul. Podgórze 1A/1","addressLocality":"Jelenia Góra","postalCode":"58-500","addressRegion":"Dolny Śląsk","addressCountry":"PL"},"areaServed":["PL","Europe"],"priceRange":"$$$","sameAs":["https://www.facebook.com/marcin4funphotos","https://www.instagram.com/marcin4funphotos","https://www.instagram.com/fotofoodie"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"133","bestRating":"5"},"founder":{"@type":"Person","name":"Marcin Kaźmieruk","jobTitle":"Fotograf","award":["#1 Foodelia 2025","#1 Foodelia 2026","Foodelia Jury Member","IPA 2026","Flash Masters Top 10","Two Mann Studios Scholarship","Osobowość Roku 2025 Jelenia Góra"]},"knowsAbout":["fotografia kulinarna","fotografia komercyjna","fotografia eventowa","fotografia ślubna","fotografia teatralna"]}'%(b,b,b)
     out=[biz]
     if page=="o-mnie.html":
         out.append('{"@context":"https://schema.org","@type":"Person","name":"Marcin Kaźmieruk","jobTitle":"Fotograf","url":"%s/o-mnie","knowsLanguage":["pl","en"]}'%b)
@@ -237,6 +302,7 @@ def build(page,lang):
     else:
         cssref=f"style.css?v={CSS_VER}"; canon=curl("",page); loc="pl_PL"; hl="pl"
         alt_pl=canon; alt_en=curl("en/",page)
+    inner=optimize_imgs(inner,lang)
     ogimg=f"{DOMAIN}/images/food/51.webp"
     robots='<meta name="robots" content="noindex,follow">' if cfg.get("noindex") else '<meta name="robots" content="index,follow,max-image-preview:large">'
     doc=f'''<!DOCTYPE html>
@@ -277,7 +343,7 @@ def build(page,lang):
 {CF_BEACON}
 </body>
 </html>'''
-    return doc
+    return clean_links(doc,lang)
 
 os.makedirs(os.path.join(OUT,"en"),exist_ok=True)
 open(os.path.join(OUT,"style.css"),"w",encoding="utf-8").write(css)
@@ -309,7 +375,7 @@ def page_404(lang):
 <p style="margin:20px auto 34px;max-width:520px">{p}</p>
 <a href="{home}" style="display:inline-flex;padding:15px 30px;border:1px solid var(--accent);color:var(--ink);text-decoration:none;text-transform:uppercase;letter-spacing:.1em;font-size:13px;border-radius:2px">{btn}</a>
 </div></section>'''
-    return f'''<!DOCTYPE html>
+    return clean_links(f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
 <meta charset="UTF-8">
@@ -329,7 +395,7 @@ def page_404(lang):
 {SCRIPT}
 {CF_BEACON}
 </body>
-</html>'''
+</html>''',lang)
 
 open(os.path.join(OUT,"404.html"),"w",encoding="utf-8").write(page_404("pl"))
 open(os.path.join(OUT,"en","404.html"),"w",encoding="utf-8").write(page_404("en"))
